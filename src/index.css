@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&family=Bangers&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bangers", system-ui;
+
+  @keyframes burst {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -20; }
+  }
+  @keyframes action-lines {
+    0% { opacity: 0; transform: scale(0.7); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.2); }
+  }
+}
+
+.comic-brutal-container {
+  --primary-color: #ff3d3d;
+  --secondary-color: #3d3dff;
+  --text-color: #000000;
+  --accent-color: #ffef00;
+  --panel-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.75);
+}
+
+.comic-brutal-button {
+  @apply relative border-none bg-none cursor-pointer p-0 origin-center transition-transform duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)];
+  transform: rotate(-2deg);
+}
+
+.comic-brutal-button:hover {
+  transform: rotate(-1deg) scale(1.05);
+}
+
+.comic-brutal-button:active {
+  transform: rotate(0) scale(0.98);
+}
+
+.button-inner {
+  @apply relative flex justify-center items-center px-6 py-3 z-30 overflow-hidden transition-all duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)];
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  transform: skew(-3deg, 1deg);
+  clip-path: polygon(0% 10%, 3% 0%, 97% 0%, 100% 10%, 100% 90%, 97% 100%, 3% 100%, 0% 90%);
+}
+
+.comic-brutal-button:hover .button-inner {
+  transform: skew(-5deg, 2deg);
+  background-color: var(--secondary-color);
+}
+
+.comic-brutal-button:active .button-inner {
+  transform: skew(0, 0);
+}
+
+.button-text {
+  @apply relative font-black text-2xl tracking-wider uppercase z-50 transition-colors duration-150;
+  text-shadow: 0.05em 0.05em 0 var(--panel-color), -0.05em -0.05em 0 var(--panel-color), 0.05em -0.05em 0 var(--panel-color), -0.05em 0.05em 0 var(--panel-color);
+  transform: rotate(2deg);
+}
+
+.comic-brutal-button:hover .button-text {
+  color: var(--panel-color);
+  text-shadow: 0.05em 0.05em 0 var(--text-color), -0.05em -0.05em 0 var(--text-color), 0.05em -0.05em 0 var(--text-color), -0.05em 0.05em 0 var(--text-color);
+}
+
+.comic-brutal-button:active .button-text {
+  animation: burst 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.button-frame {
+  @apply absolute -inset-1 bg-[var(--accent-color)] border-[0.15em] border-[var(--text-color)] z-10 transition-transform duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)];
+}
+
+.comic-brutal-button:focus .button-frame {
+  border-color: var(--secondary-color);
+}
+
+.button-shadow {
+  @apply absolute top-1.5 left-1.5 -right-1.5 -bottom-1.5 bg-[var(--shadow-color)] z-0 transition-all duration-150 ease-[cubic-bezier(0.22,0.61,0.36,1)];
+}
+
+.comic-brutal-button:hover .button-shadow {
+  transform: translate(0.2em, 0.2em);
+}
+
+.comic-brutal-button:active .button-shadow {
+  transform: translate(0.1em, 0.1em);
+}
+
+.halftone-overlay {
+  @apply absolute inset-0 opacity-30 z-20 mix-blend-multiply;
+  background-image: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.2) 0.1em, transparent 0.1em);
+  background-size: 0.5em 0.5em;
+}
+
+.ink-splatter {
+  @apply absolute inset-0 z-10 opacity-0 transition-opacity duration-200;
+  background: radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.08) 20%, transparent 50%),
+              radial-gradient(circle at 70% 65%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.08) 25%, transparent 50%),
+              radial-gradient(circle at 40% 50%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.08) 30%, transparent 60%),
+              radial-gradient(circle at 85% 15%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.08) 15%, transparent 40%);
+}
+
+.comic-brutal-button:hover .ink-splatter {
+  @apply opacity-100;
+}
+
+.comic-brutal-button:focus::after {
+  content: "";
+  @apply absolute -inset-2 border-[0.15em] border-dashed border-[var(--text-color)] z-0 pointer-events-none;
+  animation: dash 1s linear infinite;
+}
+
+.comic-brutal-button::before {
+  content: "";
+  @apply absolute top-1.5 left-3 w-4 h-4 bg-[var(--accent-color)] rounded-full z-20 opacity-0 transition-opacity duration-200;
+}
+
+.comic-brutal-button:hover::before {
+  @apply opacity-70;
+}
+
+.action-lines-overlay {
+  @apply absolute -inset-4 opacity-0 z-[60] mix-blend-overlay pointer-events-none;
+  background-image: radial-gradient(var(--text-color) 0%, transparent 70%),
+                    repeating-conic-gradient(transparent 0%, transparent 5%, var(--text-color) 5%, var(--text-color) 6%);
+}
+
+.comic-brutal-button:active .action-lines-overlay {
+  animation: action-lines 0.5s ease-out forwards;
+}
+
+body {
+  @apply bg-slate-950 text-white antialiased;
+}
+
+@keyframes idle-card-float {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 18px 45px rgba(255, 45, 45, 0.18);
+  }
+  50% {
+    transform: translateY(-12px);
+    box-shadow: 0 34px 80px rgba(255, 45, 45, 0.28);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 18px 45px rgba(255, 45, 45, 0.18);
+  }
+}
+
+.idle-card-float {
+  animation: idle-card-float 5.8s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-card-float {
+    animation: none;
+  }
+}
